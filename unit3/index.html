@@ -2965,7 +2965,7 @@ function route() {
 function seqChart(actors, rows, o) {
   o = o || {};
   const W = 480, n = actors.length, L = o.margin || 70, X = i => (n === 1 ? W / 2 : L + i * (W - 2 * L) / (n - 1));
-  const rh = r => 32 + 15 * Math.max(0, (r.msgs || []).length - 1) + ((r.notes || []).length ? 16 : 0);
+  const rh = r => 34 + 24 * Math.max(0, (r.msgs || []).length - 1) + ((r.notes || []).length ? 22 : 0);
   const ys = []; let y = 44; rows.forEach(r => { ys.push(y); y += rh(r); });
   const H = y + 10, g = svg(W, H, o.label || 'Message sequence chart'), A = animator();
   actors.forEach((a, i) => g.append(T(X(i), 20, a, 'tb'), s('path', { d: `M${X(i)} 30V${H - 4}`, class: 'grid', 'stroke-width': 2 })));
@@ -2973,7 +2973,7 @@ function seqChart(actors, rows, o) {
     const grp = s('g'), lines = [];
     (r.msgs || []).forEach((m, k) => {
       const [f, t, label, op] = m, p = op || {};
-      const x1 = X(f), x2 = X(t), y1 = ys[ri] + 4 + k * 15, y2 = y1 + 18, dir = x2 > x1 ? 1 : -1;
+      const x1 = X(f), x2 = X(t), y1 = ys[ri] + 6 + k * 24, y2 = y1 + 18, dir = x2 > x1 ? 1 : -1;
       const xe = p.lost ? x1 + (x2 - x1) * 0.55 : x2, ye = p.lost ? y1 + 10 : y2;
       const line = s('path', { d: `M${x1} ${y1}L${xe} ${ye}`, class: 'inks', 'stroke-width': 2 });
       const head = p.lost ? s('path', { d: `M${xe - 6} ${ye - 6}l12 12M${xe + 6} ${ye - 6}l-12 12`, style: 'stroke:var(--bad);stroke-width:3' })
@@ -2982,7 +2982,7 @@ function seqChart(actors, rows, o) {
       grp.append(line, head, lab); lines.push({ line, lab, a: [x1, y1], b: [xe, ye] });
     });
     (r.notes || []).forEach(([ai, text, col]) => {
-      const left = X(ai) < W / 2, yy = ys[ri] + rh(r) - 6;
+      const left = X(ai) < W / 2, yy = ys[ri] + rh(r) - 9;
       grp.append(T(X(ai) + (left ? 7 : -7), yy, text, 'lbl', left ? 'start' : 'end', { style: 'font-weight:600;fill:' + (col || 'var(--ord)') }));
     });
     g.append(grp); return { grp, lines };
