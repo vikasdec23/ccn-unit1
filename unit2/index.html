@@ -14,7 +14,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1726;--ink:#e6eef7;--muted:#a4b4c8;--skyd:#7ccbf2;--skyt:#123049;--ord:#ff9a52;--ort:#3a2414;--panel:#11223a;--card:#0f2034;--line:#28405c;--ok:#4fd08a;--okt:#10362a;--bad:#ff8080;--badt:#3f1a20;--hero:#13344f;--heroink:#e6eef7;--shadow:0 1px 2px rgba(0,0,0,.3)}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0b1726;--ink:#e6eef7;--muted:#a4b4c8;--skyd:#7ccbf2;--skyt:#123049;--ord:#ff9a52;--ort:#3a2414;--panel:#11223a;--card:#0f2034;--line:#28405c;--ok:#4fd08a;--okt:#10362a;--bad:#ff8080;--badt:#3f1a20;--hero:#13344f;--heroink:#e6eef7;--shadow:0 1px 2px rgba(0,0,0,.3)}
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
+[hidden]{display:none!important}body{overflow-wrap:break-word}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 html.big{font-size:125%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Inter,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;overflow-x:clip}
@@ -3010,7 +3010,7 @@ function headerDiagram(fields, o) {
   fields.forEach((f, i) => {
     const [name, bits, desc, short] = f;
     if (bits === 'v') { if (col) { row++; col = 0; } boxes.push({ i, x: x0, y: top + row * RH, w: per * bw, h: RH, name, bits, desc, short, v: true }); row++; return; }
-    if (col === 0 && bits >= per && bits % per === 0) { boxes.push({ i, x: x0, y: top + row * RH, w: per * bw, h: (bits / per) * RH, name, bits, desc, short }); row += bits / per; return; }
+    if (col === 0 && bits >= per && bits % per === 0) { const nr = Math.min(bits / per, o.cap || 99); boxes.push({ i, x: x0, y: top + row * RH, w: per * bw, h: nr * RH, name, bits, desc, short }); row += nr; return; }
     boxes.push({ i, x: x0 + col * bw, y: top + row * RH, w: bits * bw, h: RH, name, bits, desc, short }); col += bits;
     if (col >= per) { row++; col = 0; }
   });
@@ -3062,6 +3062,47 @@ function bitStr(str, marks, big) {
     [...String(str)].map((c, i) => marks[i] ? h('span', { style: col[marks[i]] + ';border-radius:3px;padding:0 1px' }, c) : c));
 }
 const mono = t => h('code', { style: 'font:600 1rem Consolas,"Courier New",monospace' }, t);
+
+/* netGraph(N, E, o): N = { A: [x, y] }, E = [[a, b, weight]]; returns { g, layer, node(k), edge(a, b), reset() } */
+function netGraph(N, E, o) {
+  o = o || {};
+  const g = svg(o.w || 480, o.h || 260, o.label || 'Network of routers'), eg = s('g'), wg = s('g'), ng = s('g'), layer = s('g'), top = s('g');
+  const R = o.r || 17, nodes = {}, edges = {}, key = (a, b) => a < b ? a + '|' + b : b + '|' + a;
+  E.forEach(([a, b, w, at]) => {
+    const [x1, y1] = N[a], [x2, y2] = N[b], ln = s('path', { d: `M${x1} ${y1}L${x2} ${y2}`, class: 'ln' });
+    eg.append(ln);
+    let wt = null;
+    if (w != null && !o.noWeights) { const f = at == null ? 0.5 : at, mx = x1 + (x2 - x1) * f, my = y1 + (y2 - y1) * f; wt = T(mx, my + 5, String(w), 'lbl', 'middle', { style: 'font-weight:700;fill:var(--ink)' }); wg.append(wt); }
+    edges[key(a, b)] = { ln, wt, a, b, w };
+  });
+  Object.keys(N).forEach(k => {
+    const [x, y] = N[k], c = s('circle', { cx: x, cy: y, r: R, class: 'dv' }), t = T(x, y + 5.5, k, 'tb', 'middle', { style: 'pointer-events:none' });
+    ng.append(c, t); nodes[k] = { c, t, x, y };
+  });
+  g.append(eg, wg, layer, ng, top);
+  const api = {
+    g, layer, top, nodes, edges, R,
+    node: k => nodes[k], edge: (a, b) => edges[key(a, b)],
+    setNode(k, st) { nodes[k].c.setAttribute('style', st || ''); },
+    setEdge(a, b, st) { const e = edges[key(a, b)]; if (e) e.ln.setAttribute('style', st || ''); },
+    reset() { Object.values(nodes).forEach(n => n.c.setAttribute('style', '')); Object.values(edges).forEach(e => e.ln.setAttribute('style', '')); layer.replaceChildren(); top.replaceChildren(); },
+    nbrs: k => E.filter(e => e[0] === k || e[1] === k).map(e => (e[0] === k ? e[1] : e[0]))
+  };
+  return api;
+}
+/* Dijkstra over E from src: returns { dist, prev, order } */
+function dijkstra(nodes, E, src) {
+  const dist = {}, prev = {}, done = new Set(), order = [];
+  nodes.forEach(k => { dist[k] = Infinity; prev[k] = null; }); dist[src] = 0;
+  while (done.size < nodes.length) {
+    let u = null; nodes.forEach(k => { if (!done.has(k) && (u === null || dist[k] < dist[u] || (dist[k] === dist[u] && k < u))) u = k; });
+    if (u === null || dist[u] === Infinity) break;
+    done.add(u); const upd = [];
+    E.forEach(([a, b, w]) => { const v = a === u ? b : b === u ? a : null; if (v && !done.has(v) && dist[u] + w < dist[v]) { dist[v] = dist[u] + w; prev[v] = u; upd.push(v); } });
+    order.push({ u, d: dist[u], upd: upd.map(v => [v, dist[v]]), snap: Object.assign({}, dist), prevSnap: Object.assign({}, prev), done: new Set(done) });
+  }
+  return { dist, prev, order };
+}
 
 /* ===== Unit 2 settings ===== */
 const UNIT = {

@@ -14,7 +14,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1726;--ink:#e6eef7;--muted:#a4b4c8;--skyd:#7ccbf2;--skyt:#123049;--ord:#ff9a52;--ort:#3a2414;--panel:#11223a;--card:#0f2034;--line:#28405c;--ok:#4fd08a;--okt:#10362a;--bad:#ff8080;--badt:#3f1a20;--hero:#13344f;--heroink:#e6eef7;--shadow:0 1px 2px rgba(0,0,0,.3)}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0b1726;--ink:#e6eef7;--muted:#a4b4c8;--skyd:#7ccbf2;--skyt:#123049;--ord:#ff9a52;--ort:#3a2414;--panel:#11223a;--card:#0f2034;--line:#28405c;--ok:#4fd08a;--okt:#10362a;--bad:#ff8080;--badt:#3f1a20;--hero:#13344f;--heroink:#e6eef7;--shadow:0 1px 2px rgba(0,0,0,.3)}
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
+[hidden]{display:none!important}body{overflow-wrap:break-word}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 html.big{font-size:125%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Inter,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;overflow-x:clip}
@@ -2523,7 +2523,7 @@ var qrcode = function() {
 <script>
 (function () {
   'use strict';
-  var U = [{"n": 1, "name": "Introduction and Physical Layer", "topics": "Uses of networks, hardware, layers, OSI and TCP/IP, signals, media, modulation, multiplexing", "labs": 15, "built": true}, {"n": 2, "name": "Data Link Layer and MAC Sublayer", "topics": "Framing, error detection and correction, sliding windows, ALOHA, CSMA/CD, Ethernet, Wi-Fi, switching", "labs": 11, "built": true}, {"n": 3, "name": "Network Layer", "topics": "Routing algorithms, internetworking, IPv4, subnetting and supernetting, IPv6, ICMP, ARP, DHCP", "labs": 0, "built": false}, {"n": 4, "name": "Transport Layer and Quality of Service", "topics": "UDP, TCP, SCTP, traffic shaping, packet scheduling, congestion control", "labs": 0, "built": false}, {"n": 5, "name": "Application Layer", "topics": "DNS, electronic mail, streaming audio and video", "labs": 0, "built": false}], OLD = ["home", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "tests", "test-a", "test-b", "test-unit", "numericals", "teacher"];
+  var U = [{"n": 1, "name": "Introduction and Physical Layer", "topics": "Uses of networks, hardware, layers, OSI and TCP/IP, signals, media, modulation, multiplexing", "labs": 15, "built": true}, {"n": 2, "name": "Data Link Layer and MAC Sublayer", "topics": "Framing, error detection and correction, sliding windows, ALOHA, CSMA/CD, Ethernet, Wi-Fi, switching", "labs": 11, "built": true}, {"n": 3, "name": "Network Layer", "topics": "Routing algorithms, internetworking, IPv4, subnetting and supernetting, IPv6, ICMP, ARP, DHCP", "labs": 12, "built": true}, {"n": 4, "name": "Transport Layer and Quality of Service", "topics": "UDP, TCP, SCTP, traffic shaping, packet scheduling, congestion control", "labs": 0, "built": false}, {"n": 5, "name": "Application Layer", "topics": "DNS, electronic mail, streaming audio and video", "labs": 0, "built": false}], OLD = ["home", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "tests", "test-a", "test-b", "test-unit", "numericals", "teacher"];
   var hs = location.hash.slice(1);
   if (hs && OLD.indexOf(hs) >= 0) { location.replace('unit1/index.html#' + hs); return; }
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
