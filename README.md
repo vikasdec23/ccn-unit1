@@ -1,14 +1,19 @@
-# CCN Unit 1 interactive lab
+# Computer Networks interactive labs
 
-Interactive labs, animations and tests for Computer Communications and Networks (126DQ), Unit 1: Introduction and Physical Layer.
+Interactive labs, animations and tests for Computer Communications and Networks (126DQ), III B.Tech II Sem, GNITS Hyderabad.
 
-**Open the site:** https://vikasdec23.github.io/ccn-unit1/
+**Open the course:** https://vikasdec23.github.io/ccn-unit1/
 
-- 15 step-by-step labs (8 Introduction, 7 Physical layer) with quick checks
-- Part A, Part B and Unit 1 tests, plus numericals practice with worked steps
-- Teacher guide with a session plan
-- One file (`index.html`), works on phones and offline
+| Unit | Topic | Link |
+|---|---|---|
+| 1 | Introduction and Physical Layer | https://vikasdec23.github.io/ccn-unit1/unit1/ |
+| 2 | Data Link Layer and MAC Sublayer | https://vikasdec23.github.io/ccn-unit1/unit2/ |
+| 3 | Network Layer | coming soon |
+| 4 | Transport Layer and Quality of Service | coming soon |
+| 5 | Application Layer | coming soon |
 
-References: Tanenbaum and Wetherall, *Computer Networks*, 5th ed.; Forouzan, *Data Communications and Networking*.
+Each unit has step-by-step labs with quick checks, Part A, Part B and unit tests, numericals practice with worked steps (Units 1–4), and a teacher guide with a session plan. Every unit is one self-contained `index.html` that works on phones and offline.
 
-To update the site, replace `index.html` with a new version (same name).
+References: Tanenbaum and Wetherall, *Computer Networks*, 5th ed. (T1); Forouzan, *TCP/IP Protocol Suite*, 4th ed. (T2); Forouzan, *Data Communications and Networking* (R2).
+
+To update a unit, replace its `unitN/index.html` with a new version (same name).
