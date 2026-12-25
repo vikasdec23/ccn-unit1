@@ -6,11 +6,11 @@ Interactive labs, animations and tests for Computer Communications and Networks 
 
 | Unit | Topic | Link |
 |---|---|---|
-| 1 | Introduction and Physical Layer | https://vikasdec23.github.io/ccn-unit1/unit1/ |
-| 2 | Data Link Layer and MAC Sublayer | https://vikasdec23.github.io/ccn-unit1/unit2/ |
-| 3 | Network Layer | https://vikasdec23.github.io/ccn-unit1/unit3/ |
-| 4 | Transport Layer and Quality of Service | https://vikasdec23.github.io/ccn-unit1/unit4/ |
-| 5 | Application Layer | https://vikasdec23.github.io/ccn-unit1/unit5/ |
+| 1 | Introduction and Physical Layer | https://vikasdec23.github.io/Computer-Networks/unit1/ |
+| 2 | Data Link Layer and MAC Sublayer | https://vikasdec23.github.io/Computer-Networks/unit2/ |
+| 3 | Network Layer | https://vikasdec23.github.io/Computer-Networks/unit3/ |
+| 4 | Transport Layer and Quality of Service | https://vikasdec23.github.io/Computer-Networks/unit4/ |
+| 5 | Application Layer | https://vikasdec23.github.io/Computer-Networks/unit5/ |
 
 Each unit has step-by-step labs with quick checks, Part A, Part B and unit tests, numericals practice with worked steps, and a teacher guide with a session plan. Every unit is one self-contained `index.html` that works on phones and offline.
 
