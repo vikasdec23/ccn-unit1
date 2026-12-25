@@ -2,7 +2,7 @@
 
 ![Computer Networks interactive labs: 60 labs across five units](img/preview-hub.png)
 
-Interactive labs, animations and tests for Computer Communications and Networks (126DQ), III B.Tech II Sem, GNITS Hyderabad. Prepared by Vikas.
+Free interactive labs, animations and tests that show how computer networks really work, from cables and signals up to DNS and email. For anyone learning networks: students, exam and interview takers, teachers and the simply curious. Prepared by Vikas.
 
 **Open the course:** https://vikasdec23.github.io/Computer-Networks/
 

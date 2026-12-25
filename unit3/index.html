@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CCN Unit 3 lab</title>
+<title>Computer Networks · Unit 3</title>
 <meta name="description" content="Interactive labs, animations and tests for Computer Networks Unit 3: the Network Layer. Works on phones and offline.">
 <meta name="author" content="Vikas">
 <link rel="canonical" href="https://vikasdec23.github.io/Computer-Networks/unit3/">
@@ -71,6 +71,9 @@ th{font-weight:600;background:var(--panel)}
 .tnav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500}
 .tnav a[aria-current=page],.tnav a:hover{background:var(--skyt)}
 .top button{min-height:40px;padding:6px 10px}
+.tnav a,.top button{white-space:nowrap}
+@media(min-width:761px) and (max-width:1199px){.brand .bfull{display:none}}
+@media(max-width:999px){.top .lbl-hide{display:none}}
 .bnav{display:none}
 @media(max-width:760px){.tnav{display:none}.top .lbl-hide{display:none}
 .bnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -203,7 +206,7 @@ footer .wrap{padding-block:22px;font-size:.88rem;color:var(--muted)}
 @media(max-width:600px){.stage{padding:4px;margin-inline:-6px}.svg text{font-size:16.5px}.svg .lbl{font-size:15.5px}.svg .pkt{font-size:14px}.ctrl{gap:6px}.ctrl button{padding:8px 11px}}
 </style>
 <header class="top"><div class="wrap">
-<a class="brand" href="#home"><b><svg viewBox="0 0 24 24" class="ic"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></b>CCN Unit 3 lab</a>
+<a class="brand" href="#home"><b><svg viewBox="0 0 24 24" class="ic"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></b><span><span class="bfull">Computer Networks · </span>Unit 3</span></a>
 <nav class="tnav" aria-label="Main"><a href="../index.html" title="Course home: all five units">All units</a><a href="#home" data-nav="home">Labs</a><a href="#tests" data-nav="tests">Tests</a><a href="#numericals" data-nav="numericals">Numericals</a><a href="#teacher" data-nav="teacher">Teacher</a></nav>
 <button id="qrBtn" type="button" title="Show a QR code so students can open this page"><svg viewBox="0 0 24 24" class="ic"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2h-2zM18 14h2v2h-2z"/></svg><span class="lbl-hide">QR</span></button>
 <button id="bigBtn" type="button" aria-pressed="false" title="Bigger text for the projector"><svg viewBox="0 0 24 24" class="ic"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl-hide">Class mode</span></button>
@@ -3119,9 +3122,9 @@ function dijkstra(nodes, E, src) {
 
 /* ===== Unit 3 settings ===== */
 const UNIT = {
-  n: 3, brand: 'CCN Unit 3 lab', h1: 'Computer Networks, Unit 3', name: 'Network Layer',
+  n: 3, brand: 'Computer Networks · Unit 3', h1: 'Computer Networks, Unit 3', name: 'Network Layer',
   lead: 'Getting packets from source to destination across many networks. {n} short labs cover routing algorithms, internetworking and the network layer of the Internet: IPv4, addressing, IPv6 and control protocols.',
-  chips: ['III B.Tech II Sem · 126DQ', 'Tanenbaum 5e, Ch. 5', 'Works offline'],
+  chips: ['Beginner friendly', 'Tanenbaum 5e, Ch. 5', 'Works offline'],
   parts: { a: ['Routing', 'Design issues, shortest path, flooding, distance vector, link state, multicast'], b: ['Internetworking and IP', 'Tunneling, fragmentation, IPv4, subnetting and CIDR, IPv6, ICMP, ARP, DHCP'] },
   hero: { a: 'Host', b: 'Router', c: 'Internet', c2: 'many networks joined', d: 'Server', req: 'IP packet', rep: 'Reply', cap: 'Routers pass each packet one hop closer to its destination' },
   tests: { a: 15, b: 15, all: 25 },
@@ -3140,7 +3143,7 @@ const UNIT = {
   ],
   books: ['<b>T1</b> A. S. Tanenbaum and D. J. Wetherall, <i>Computer Networks</i>, 5th ed., Pearson: Ch. 5, §5.1–5.2 for Part A and §5.5–5.6 for Part B. Every lab shows its section, figures and pages.',
     '<b>T2</b> B. A. Forouzan, <i>TCP/IP Protocol Suite</i>, 4th ed.: more worked examples of IPv4 addressing, subnetting and ICMP.'],
-  foot: '<b>Computer Communications and Networks (126DQ) · Unit 3</b>: Network Layer. Main text: A. S. Tanenbaum and D. J. Wetherall, <i>Computer Networks</i>, 5th ed. (T1). Section, figure and page numbers refer to it unless marked.'
+  foot: '<b>Computer Networks · Unit 3</b>: Network Layer. Main text: A. S. Tanenbaum and D. J. Wetherall, <i>Computer Networks</i>, 5th ed. (T1). Section, figure and page numbers refer to it unless marked.'
 };
 
 /* ===== Unit 3 helpers and numerical problem generators ===== */
@@ -4197,7 +4200,7 @@ function formLink(t, score) {
   return f.url.split('?')[0] + '?' + q.join('&');
 }
 VIEWS.tests = app => {
-  document.title = 'Tests · CCN Unit 1 lab';
+  document.title = 'Tests · ' + UNIT.brand;
   const me = store.d.me;
   const nm = h('input', { id: 'tName', value: me.name || '', autocomplete: 'name' }), rl = h('input', { id: 'tRoll', value: me.roll || '' });
   const save = () => { me.name = nm.value.trim(); me.roll = rl.value.trim(); store.save(); };
@@ -4213,7 +4216,7 @@ VIEWS.tests = app => {
 };
 function runTest(app, id) {
   const T0 = TESTS[id], exam = store.d.mode === 'exam';
-  document.title = T0.name + ' · CCN Unit 1 lab';
+  document.title = T0.name + ' · ' + UNIT.brand;
   const qs = drawQuestions(T0.pick, T0.n).map(q => { const order = shuffle(q.o.map((x, i) => i)); return Object.assign({}, q, { order, pickd: null }); });
   let i = 0, t0 = Date.now(), tick = null;
   const head = h('div', { class: 'row', style: 'justify-content:space-between;align-items:center;margin-bottom:10px' });
