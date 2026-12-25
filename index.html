@@ -144,6 +144,8 @@ body{padding-bottom:70px}}
 details.teach{border:1.5px dashed var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
 details.teach summary{cursor:pointer;font-weight:600;min-height:32px}
 .labnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.helpful{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.helpful > span{font-weight:600;margin-right:4px}
 .sorter .pool,.sorter .bin{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
 .sorter .pool{min-height:52px;padding:10px;border-radius:12px;background:var(--panel);margin-bottom:10px}
 .sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -235,7 +237,7 @@ footer .wrap{padding-block:22px;font-size:.88rem;color:var(--muted)}
 <section class="wrap band"><div class="stack" id="units"></div></section>
 <section class="wrap" style="padding-bottom:30px"><div class="panel"><h3>For the teacher</h3><p style="margin:0">Every unit has a Teacher page with a session plan, a QR button so students open the same lab on their phones, and free score collection with Google Forms. Turn on Class mode for bigger text on the projector.</p></div></section>
 </main>
-<footer><div class="wrap"><p>Prepared by Vikas · © 2026 · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free to share and adapt for non-commercial teaching, with credit. Textbook figures and examples belong to their publishers.</p><p>Main text: A. S. Tanenbaum and D. J. Wetherall, <i>Computer Networks</i>, 5th ed. Also used: B. A. Forouzan, <i>Data Communications and Networking</i> and <i>TCP/IP Protocol Suite</i>. QR codes are made with qrcode-generator by Kazuhiko Arase (MIT licence). "QR Code" is a registered trademark of DENSO WAVE.</p></div></footer>
+<footer><div class="wrap"><p>Prepared by Vikas · © 2026 · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free to share and adapt for non-commercial teaching, with credit. Textbook figures and examples belong to their publishers. Visits are counted anonymously with GoatCounter (no cookies).</p><p>Main text: A. S. Tanenbaum and D. J. Wetherall, <i>Computer Networks</i>, 5th ed. Also used: B. A. Forouzan, <i>Data Communications and Networking</i> and <i>TCP/IP Protocol Suite</i>. QR codes are made with qrcode-generator by Kazuhiko Arase (MIT licence). "QR Code" is a registered trademark of DENSO WAVE.</p></div></footer>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box" id="mBox"></div></div>
 <script>
 //---------------------------------------------------------------------
@@ -2540,6 +2542,15 @@ var qrcode = function() {
 <script>
 (function () {
   'use strict';
+  var GC = "https://vikasdec23.goatcounter.com/count";
+  if (GC && /^https?:$/.test(location.protocol)) {
+    window.goatcounter = { no_onload: true };
+    var sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    sc.setAttribute('data-goatcounter', GC); sc.setAttribute('data-goatcounter-settings', '{"no_onload":true}');
+    sc.onload = function () { try { window.goatcounter.count({ path: '/', title: document.title }); } catch (e) { /* ignore */ } };
+    document.head.appendChild(sc);
+  }
   var U = [{"n": 1, "name": "Introduction and Physical Layer", "topics": "Uses of networks, hardware, layers, OSI and TCP/IP, signals, media, modulation, multiplexing", "labs": 15, "built": true}, {"n": 2, "name": "Data Link Layer and MAC Sublayer", "topics": "Framing, error detection and correction, sliding windows, ALOHA, CSMA/CD, Ethernet, Wi-Fi, switching", "labs": 11, "built": true}, {"n": 3, "name": "Network Layer", "topics": "Routing algorithms, internetworking, IPv4, subnetting and supernetting, IPv6, ICMP, ARP, DHCP", "labs": 12, "built": true}, {"n": 4, "name": "Transport Layer and Quality of Service", "topics": "UDP, TCP, SCTP, traffic shaping, packet scheduling, congestion control", "labs": 12, "built": true}, {"n": 5, "name": "Application Layer", "topics": "DNS, electronic mail, streaming audio and video", "labs": 10, "built": true}], OLD = ["home", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "tests", "test-a", "test-b", "test-unit", "numericals", "teacher"];
   var hs = location.hash.slice(1);
   if (hs && OLD.indexOf(hs) >= 0) { location.replace('unit1/index.html#' + hs); return; }

@@ -144,6 +144,8 @@ body{padding-bottom:70px}}
 details.teach{border:1.5px dashed var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
 details.teach summary{cursor:pointer;font-weight:600;min-height:32px}
 .labnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.helpful{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.helpful > span{font-weight:600;margin-right:4px}
 .sorter .pool,.sorter .bin{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
 .sorter .pool{min-height:52px;padding:10px;border-radius:12px;background:var(--panel);margin-bottom:10px}
 .sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -214,7 +216,7 @@ footer .wrap{padding-block:22px;font-size:.88rem;color:var(--muted)}
 <main id="app"><div class="wrap band"><p>Loading the lab…</p><noscript>This site needs JavaScript switched on.</noscript></div></main>
 <footer><div class="wrap">
 <p id="footUnit"></p>
-<p><a href="../index.html">All units</a> · Prepared by Vikas · © 2026 · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free to share and adapt for non-commercial teaching, with credit. Textbook figures and examples belong to their publishers. Everything is in this one file, and progress is saved only in this browser. QR codes are made with qrcode-generator by Kazuhiko Arase (MIT licence). "QR Code" is a registered trademark of DENSO WAVE.</p>
+<p><a href="../index.html">All units</a> · Prepared by Vikas · © 2026 · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free to share and adapt for non-commercial teaching, with credit. Textbook figures and examples belong to their publishers. Everything is in this one file, and progress is saved only in this browser. Visits are counted anonymously with GoatCounter (no cookies). QR codes are made with qrcode-generator by Kazuhiko Arase (MIT licence). "QR Code" is a registered trademark of DENSO WAVE.</p>
 </div></footer>
 <nav class="bnav" aria-label="Main">
 <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" class="ic"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>Labs</a>
@@ -232,6 +234,14 @@ window.CCN_CONFIG = {
   /* Your hosted link, for example "https://yourname.github.io/Computer-Networks/".
      The QR button uses it so students' phones open the right address. */
   siteUrl: "https://vikasdec23.github.io/Computer-Networks/",
+
+  /* Visit counts on your free GoatCounter page: anonymous, no cookies.
+     Leave "" to switch counting off (for example in a copy for another site). */
+  statsUrl: "https://vikasdec23.goatcounter.com/count",
+
+  /* Optional: a feedback form link (for example a Google Form).
+     A "Give feedback" button appears on every page once this is set. */
+  feedbackUrl: "",
 
   /* Optional: collect test scores in a free Google Form (see the Teacher page).
      Paste the form link and the entry numbers from its pre-filled link. */
@@ -2904,6 +2914,7 @@ function renderLab(app, L) {
       h('div', { style: 'display:grid;gap:16px' },
         h('div', { class: 'remember' }, h('h3', null, 'Remember for the exam'), h('ul', { class: 'keys' }, L.keys.map(k => h('li', { html: k })))),
         L.teach ? h('details', { class: 'teach' }, h('summary', null, 'For the teacher: running this in class'), h('div', { html: L.teach })) : null)),
+    helpfulBar(L),
     h('nav', { class: 'labnav', 'aria-label': 'Next and previous lab' },
       prev ? h('a', { class: 'btn', href: '#' + prev.id }, '← ' + prev.title) : h('a', { class: 'btn', href: '#home' }, '← All labs'),
       next ? h('a', { class: 'btn pri', href: '#' + next.id }, next.title + ' →') : h('a', { class: 'btn pri', href: '#tests' }, 'Take a test →')));
@@ -2974,6 +2985,7 @@ function route() {
   const navKey = lab || id === 'home' || !VIEWS[id] ? 'home' : id.indexOf('test') === 0 ? 'tests' : id;
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
+  STATS.view(id);
 }
 
 /* ===== Shared kit: sequence charts, header diagrams, frame bars, bit strings ===== */
@@ -4046,6 +4058,59 @@ VIEWS.teacher = app => {
       h('ul', { class: 'keys' }, UNIT.books.map(b => h('li', { html: b })))));
 };
 
+/* ===== Visit counts (GoatCounter: anonymous, no cookies) and feedback ===== */
+const STATS = (() => {
+  const C = window.CCN_CONFIG || {};
+  const on = !!C.statsUrl && /^https?:$/.test(location.protocol);
+  const queue = [];
+  let ready = false;
+  const send = o => {
+    if (!on) return;
+    const g = window.goatcounter;
+    if (ready && g && g.count) { try { g.count(o); } catch (e) { /* ignore */ } } else queue.push(o);
+  };
+  if (on) {
+    window.goatcounter = Object.assign(window.goatcounter || {}, { no_onload: true });
+    const sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    sc.setAttribute('data-goatcounter', C.statsUrl);
+    sc.setAttribute('data-goatcounter-settings', '{"no_onload":true}');
+    sc.onload = () => { ready = true; queue.splice(0).forEach(send); };
+    document.head.appendChild(sc);
+  }
+  const page = () => {
+    let p = location.pathname.replace(/index\.html$/, '');
+    try { const pre = new URL(C.siteUrl).pathname; if (pre.length > 1 && p.indexOf(pre) === 0) p = '/' + p.slice(pre.length); } catch (e) { /* ignore */ }
+    return p || '/';
+  };
+  return {
+    on,
+    feedback: C.feedbackUrl || '',
+    view(id) { send({ path: page() + (id && id !== 'home' ? id : ''), title: document.title }); },
+    event(name, title) { send({ path: name, title, event: true }); },
+  };
+})();
+
+function helpfulBar(L) {
+  store.d.rated = store.d.rated || {};
+  const box = h('div', { class: 'helpful', role: 'group', 'aria-label': 'Was this lab helpful?' });
+  const more = () => STATS.feedback ? h('a', { class: 'btn', href: STATS.feedback, target: '_blank', rel: 'noopener' }, 'Tell us more') : null;
+  const draw = () => {
+    const r = store.d.rated[L.id];
+    if (r) { box.replaceChildren(...[h('span', null, r === 'yes' ? 'Thanks! Glad this lab helped.' : 'Thanks for telling us. We will keep improving it.'), more()].filter(Boolean)); return; }
+    const pick = v => () => {
+      store.d.rated[L.id] = v; store.save();
+      STATS.event('helpful-' + v + '-unit' + UNIT_N + '-' + L.id, (v === 'yes' ? 'Helpful: ' : 'Not helpful: ') + L.title + ' (Unit ' + UNIT_N + ')');
+      draw();
+    };
+    box.replaceChildren(h('span', null, 'Was this lab helpful?'),
+      h('button', { type: 'button', onclick: pick('yes') }, '👍 Yes'),
+      h('button', { type: 'button', onclick: pick('no') }, '👎 Not really'));
+  };
+  draw();
+  return box;
+}
+
 window.__ccn = { LABS, GEN, TESTS, UNIT };
 /* ===== Start ===== */
 let booted = false;
@@ -4059,6 +4124,7 @@ function boot() {
   });
   $('#qrBtn').addEventListener('click', showQR);
   const fu = $('#footUnit'); if (fu) fu.innerHTML = UNIT.foot;
+  if (STATS.feedback && fu) fu.append(' · ', h('a', { href: STATS.feedback, target: '_blank', rel: 'noopener' }, 'Give feedback'));
   if (!Object.keys(GEN).length) { document.querySelectorAll('[data-nav="numericals"]').forEach(a => a.remove()); const bn = $('.bnav'); if (bn) bn.style.gridTemplateColumns = 'repeat(3,minmax(0,1fr))'; }
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
