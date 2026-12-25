@@ -2,7 +2,7 @@
 
 Interactive labs, animations and tests for Computer Communications and Networks (126DQ), III B.Tech II Sem, GNITS Hyderabad.
 
-**Open the course:** https://vikasdec23.github.io/ccn-unit1/
+**Open the course:** https://vikasdec23.github.io/Computer-Networks/
 
 | Unit | Topic | Link |
 |---|---|---|
