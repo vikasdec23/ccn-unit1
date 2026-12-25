@@ -4,8 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CCN Unit 5 lab</title>
-<meta name="claude:search" content="An interactive learning site for Unit 5 of a computer networks course: animated labs on the DNS name space, resource records and name resolution, the email system, message formats, MIME and base64, SMTP, IMAP and POP3, digital audio sampling, digital video, JPEG and MPEG, streaming stored media with buffering and error correction, live streaming and real-time conferencing with SIP. Students step through animations, use calculators, solve numericals and take scored tests.">
 <meta name="description" content="Interactive labs, animations and tests for Computer Networks Unit 5: the Application Layer (DNS, email, streaming audio and video). Works on phones and offline.">
+<meta name="author" content="Vikas">
+<link rel="canonical" href="https://vikasdec23.github.io/Computer-Networks/unit5/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231673a8'/%3E%3Cpath d='M12 4.5a7.5 7.5 0 1 0 0 15a7.5 7.5 0 1 0 0-15M4.5 12h15M12 4.5c2.6 2.6 2.6 12.4 0 15M12 4.5c-2.6 2.6-2.6 12.4 0 15' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Computer Networks interactive labs">
+<meta property="og:title" content="Unit 5: Application Layer · Computer Networks interactive labs">
+<meta property="og:description" content="Interactive labs, animations and tests for Computer Networks Unit 5: the Application Layer (DNS, email, streaming audio and video). Works on phones and offline.">
+<meta property="og:url" content="https://vikasdec23.github.io/Computer-Networks/unit5/">
+<meta property="og:image" content="https://vikasdec23.github.io/Computer-Networks/img/preview-unit5.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Computer Networks Unit 5, Application Layer: 10 interactive labs with animations and tests">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
@@ -198,7 +211,7 @@ footer .wrap{padding-block:22px;font-size:.88rem;color:var(--muted)}
 <main id="app"><div class="wrap band"><p>Loading the lab…</p><noscript>This site needs JavaScript switched on.</noscript></div></main>
 <footer><div class="wrap">
 <p id="footUnit"></p>
-<p><a href="../index.html">All units</a> · Free and offline-friendly: everything is in this one file, and progress is saved only in this browser. QR codes are made with qrcode-generator by Kazuhiko Arase (MIT licence). "QR Code" is a registered trademark of DENSO WAVE.</p>
+<p><a href="../index.html">All units</a> · Prepared by Vikas · © 2026 · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free to share and adapt for non-commercial teaching, with credit. Textbook figures and examples belong to their publishers. Everything is in this one file, and progress is saved only in this browser. QR codes are made with qrcode-generator by Kazuhiko Arase (MIT licence). "QR Code" is a registered trademark of DENSO WAVE.</p>
 </div></footer>
 <nav class="bnav" aria-label="Main">
 <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" class="ic"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>Labs</a>
@@ -213,9 +226,9 @@ footer .wrap{padding-block:22px;font-size:.88rem;color:var(--muted)}
    You can edit these lines in any text editor (Notepad is fine).
    Leave a value as "" to switch that feature off.            */
 window.CCN_CONFIG = {
-  /* Your hosted link, for example "https://yourname.github.io/ccn-unit1/".
+  /* Your hosted link, for example "https://yourname.github.io/Computer-Networks/".
      The QR button uses it so students' phones open the right address. */
-  siteUrl: "https://vikasdec23.github.io/ccn-unit1/",
+  siteUrl: "https://vikasdec23.github.io/Computer-Networks/",
 
   /* Optional: collect test scores in a free Google Form (see the Teacher page).
      Paste the form link and the entry numbers from its pre-filled link. */
@@ -4049,12 +4062,7 @@ function boot() {
   window.addEventListener('hashchange', route);
   route();
 }
-const hot = window.claude && window.claude.hot;
-if (hot && hot.ready) {
-  try { hot.snapshot(() => ({ h: location.hash })); } catch (e) { /* ignore */ }
-  hot.ready(d => { if (d && d.h && !location.hash) history.replaceState(null, '', d.h); boot(); });
-  setTimeout(boot, 1500);
-} else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
 
 })();
